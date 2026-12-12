@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cake Order Quote Automation</title>
+<meta name="description" content="An n8n workflow that turns an order email into a priced quote and a branded reply.">
+<style>
+  :root { color-scheme: light dark; --bg:#FBF3EE; --blush:#F7E3DF; --accent:#C9707F; --text:#4B3A3A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#2A2024; --blush:#3A2A30; --accent:#E7A0AC; --text:#F3E4E4; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 30%, var(--blush), var(--bg) 70%); color:var(--text); font-family:Georgia, 'Times New Roman', serif; text-align:center; padding:2rem; }
+  main { max-width:30rem; animation:rise .9s ease both; }
+  .brand { letter-spacing:.35em; text-transform:uppercase; font-size:.75rem; color:var(--accent); margin-bottom:1.6rem; }
+  h1 { font-weight:400; font-size:clamp(1.8rem, 6vw, 2.5rem); line-height:1.2; margin:0 0 1rem; }
+  p { margin:0 0 1.8rem; line-height:1.6; opacity:.85; }
+  .flow { display:flex; justify-content:center; align-items:center; gap:.7rem; margin-bottom:1.8rem; font-size:1.5rem; }
+  .flow span { animation:pulse 1.6s ease-in-out infinite; }
+  .flow span:nth-child(2) { animation-delay:.3s } .flow span:nth-child(3) { animation-delay:.6s }
+  .bar { height:3px; width:9rem; margin:0 auto 1.6rem; background:var(--blush); border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:100%; background:var(--accent); transform-origin:left; animation:fill 1.6s linear forwards; }
+  small a { color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; margin:0 .4rem; }
+  @keyframes rise { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
+  @keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+  @keyframes fill { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important } .bar i { transform:none } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Rosée · pâtisserie sur mesure</div>
+  <h1 id="t">Cake Order Quote Automation</h1>
+  <div class="flow" aria-hidden="true"><span>✉</span><span>✦</span><span>❀</span></div>
+  <p id="d">From an order email to a priced quote and a branded reply, automatically. Opening the case study.</p>
+  <div class="bar"><i></i></div>
+  <small><a id="en" href="https://scrawny-oval-481.notion.site/Cake-Order-Quote-Automation-e16371a4de08476c9d68ecd6d2888cd5">English</a><a id="ua" href="https://scrawny-oval-481.notion.site/265f1478e9164121b822b9946dafebf6">Українська</a></small>
+</main>
+<script>
+  var EN = document.getElementById('en').href, UA = document.getElementById('ua').href;
+  var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+  var isUk = String(langs[0]).toLowerCase().split('-')[0] === 'uk';
+  var q = location.search.match(/[?&]lang=(en|uk)/);
+  if (q) isUk = q[1] === 'uk';
+  if (isUk) {
+    document.documentElement.lang = 'uk';
+    document.title = 'Автоматизація комерційних пропозицій для замовлень тортів';
+    document.getElementById('t').textContent = 'Автоматизація комерційних пропозицій для тортів';
+    document.getElementById('d').textContent = 'Від листа із замовленням до готової пропозиції та брендованої відповіді, автоматично. Відкриваємо кейс.';
+  }
+  setTimeout(function () { location.replace(isUk ? UA : EN); }, 1700);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://scrawny-oval-481.notion.site/Cake-Order-Quote-Automation-e16371a4de08476c9d68ecd6d2888cd5"></noscript>
+</body>
+</html>
